@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ tournament['name'] }} | School Cricket Scorer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="shell" data-page="tournament" data-tournament-id="{{ tournament['id'] }}">
+        <header class="topbar">
+            <div>
+                <a class="back-link" href="{{ url_for('index') }}">Home</a>
+                <p class="eyebrow">Tournament</p>
+                <h1>{{ tournament['name'] }}</h1>
+            </div>
+            <button class="primary-btn" id="new-game-button" type="button">New Game</button>
+        </header>
+
+        <section class="panel match-create-panel hidden" id="match-create-panel">
+            <h2>Start a New Match</h2>
+            <form id="new-game-form" class="form-grid">
+                <input type="hidden" name="tournament_id" value="{{ tournament['id'] }}">
+                <label>
+                    <span>Team A</span>
+                    <input type="text" name="team_a" placeholder="Enter Team A name" required>
+                </label>
+                <label>
+                    <span>Team B</span>
+                    <input type="text" name="team_b" placeholder="Enter Team B name" required>
+                </label>
+                <div class="form-actions">
+                    <button class="primary-btn" id="continue-setup" type="button">Continue</button>
+                    <button class="ghost-btn" id="cancel-new-game" type="button">Cancel</button>
+                </div>
+                <section class="toss-panel hidden" id="toss-panel">
+                    <div class="toss-copy">
+                        <p class="eyebrow">Pre-Match</p>
+                        <h3>Perform Toss</h3>
+                        <p class="subtle-text">Flip the coin to decide the toss before live scoring begins.</p>
+                    </div>
+                    <div class="coin-zone">
+                        <div class="coin" id="coin">
+                            <div class="coin-face coin-front">H</div>
+                            <div class="coin-face coin-back">T</div>
+                        </div>
+                    </div>
+                    <p class="toss-result hidden" id="toss-result"></p>
+                    <input type="hidden" name="toss_result" id="toss-result-input">
+                    <input type="hidden" name="toss_winner" id="toss-winner-input">
+                    <input type="hidden" name="toss_decision" id="toss-decision-input">
+                    <div class="toss-choice hidden" id="toss-choice">
+                        <p class="toss-choice-text" id="toss-choice-text"></p>
+                        <div class="form-actions">
+                            <button class="ghost-btn" id="choose-bat" type="button">Bat First</button>
+                            <button class="ghost-btn" id="choose-ball" type="button">Ball First</button>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="ghost-btn" id="perform-toss" type="button">Perform Toss</button>
+                        <button class="primary-btn hidden" id="create-match-submit" type="submit">Start Match</button>
+                    </div>
+                </section>
+            </form>
+            <p class="error-text hidden" id="new-game-error"></p>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Matches</h2>
+                <span class="subtle-text">Latest first</span>
+            </div>
+            <div class="match-list" id="match-list">
+                {% if matches %}
+                    {% for match in matches %}
+                        <a class="match-card" href="{{ url_for('match_page', match_id=match['id']) }}">
+                            <div class="match-card-top">
+                                <h3>{{ match['team_a'] }} vs {{ match['team_b'] }}</h3>
+                                <span class="status-pill {{ match['status'] | status_class }}">{{ match['status'] }}</span>
+                            </div>
+                            <p class="score-summary">{{ match['summary'] }}</p>
+                            <small class="match-meta">Created {{ match['created_at'] }}</small>
+                        </a>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <h3>No matches yet</h3>
+                        <p>Tap "New Game" to start scoring the next school fixture.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

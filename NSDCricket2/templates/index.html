@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Cricket Scorer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-page">
+    <main class="shell home-shell">
+        <section class="hero-card">
+            <p class="eyebrow">Live School Tournament</p>
+            <h1>NSD Cricket Tournament Scoring Hub</h1>
+            <div class="tournament-grid">
+                {% for tournament in tournaments %}
+                    <a class="tournament-button" href="{{ url_for('tournament_page', tournament_id=tournament['id']) }}">
+                        <span>{{ tournament['name'] }}</span>
+                        <small>Open tournament dashboard</small>
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ state.match.team_a }} vs {{ state.match.team_b }} | School Cricket Scorer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main
+        class="shell match-shell"
+        data-page="match"
+        data-match-id="{{ state.match.id }}"
+    >
+        <header class="topbar">
+            <div>
+                <a class="back-link" href="{{ url_for('tournament_page', tournament_id=state.match.tournament_id) }}">Back to {{ state.match.tournament_name }}</a>
+                <p class="eyebrow">{{ state.match.tournament_name }}</p>
+                <h1>{{ state.match.team_a }} vs {{ state.match.team_b }}</h1>
+                {% if state.match.toss_summary %}
+                    <p class="toss-note">Toss: {{ state.match.toss_summary }}</p>               {% endif %}
+                {% if state.match.winner %}
+                    <p class="winner-banner">{{ state.match.winner }}{% if state.match.winner != 'Match Tied' %} won{% endif %}</p>
+                {% endif %}
+            </div>
+            <span class="status-pill {{ state.match.status | status_class }}">{{ state.match.status }}</span>
+        </header>
+
+        {% if state.match.status == 'Completed' %}
+            <section class="alert-complete">MATCH COMPLETE</section>
+        {% endif %}
+
+        <section
+            id="scoreboard-root"
+            data-state='{{ state | tojson }}'
+        >
+            <div class="sticky-scoreboard panel" id="sticky-scoreboard"></div>
+            <div class="match-layout">
+                <div class="left-column">
+                    <section class="panel controls-panel" id="live-controls"></section>
+                    <section class="panel innings-list-panel">
+                        <div class="section-heading">
+                            <h2>Full Scorecard</h2>
+                            <span class="subtle-text">Both innings</span>
+                        </div>
+                        <div id="innings-list" class="innings-list"></div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
