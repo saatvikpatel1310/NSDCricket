@@ -1,0 +1,9 @@
+{
+  "name": "Crease · Live school cricket",
+  "short_name": "Crease",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4efe3",
+  "theme_color": "#123b2b",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
