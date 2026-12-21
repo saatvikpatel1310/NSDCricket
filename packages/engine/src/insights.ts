@@ -142,9 +142,13 @@ export function ballTone(ball: BallRecord): BallTone {
   return ball.total === 0 ? "dot" : "run";
 }
 
-/** "14.3" for a ball: the over number and legal ball count after it. */
+/**
+ * "14.3" for a ball: the over and the legal ball count after it. A wide or
+ * no-ball carries the number of the ball that will be re-bowled, as scorers
+ * write it, so three wides before the fourth ball all read "14.4".
+ */
 export function ballLabel(ball: BallRecord): string {
-  return `${ball.over}.${ball.ballInOver}`;
+  return `${ball.over}.${ball.legal ? ball.ballInOver : ball.ballInOver + 1}`;
 }
 
 export function inningsOversLabel(inn: InningsState, rules: MatchRules): string {

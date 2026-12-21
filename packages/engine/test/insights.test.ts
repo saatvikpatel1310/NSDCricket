@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ballGlyph,
+  ballLabel,
   chaseEquation,
   describeBall,
   dismissalText,
@@ -138,6 +139,13 @@ describe("ball glyphs and commentary", () => {
     expect(lines[0]).toMatchObject({ tone: "over", label: "END 1" });
     expect(lines[0]?.text).toContain("4 runs");
     expect(lines).toHaveLength(7);
+  });
+});
+
+describe("ball labels", () => {
+  it("numbers extras after the ball they precede", () => {
+    const state = play([start(), ball(1), ball(0), wide(), wide(), ball(4)]);
+    expect(inningsOf(state).balls.map(ballLabel)).toEqual(["0.1", "0.2", "0.3", "0.3", "0.3"]);
   });
 });
 
