@@ -1,3 +1,4 @@
+import { pluralize } from "./format.ts";
 import { allowedDismissals, BOWLER_DISMISSALS, wicketsToFall } from "./rules.ts";
 import type {
   BallRecord,
@@ -48,9 +49,43 @@ export function replay(setup: MatchSetup, events: readonly MatchEvent[]): MatchS
 
 /** Apply one event and return the next state. The input is never modified. */
 export function applyEvent(state: MatchState, event: MatchEvent): MatchState {
-  const next = structuredClone(state);
+  const next = cloneState(state);
   mutate(next, event);
   return next;
+}
+
+/**
+ * Copy everything the reducer mutates. Ball records, fall-of-wicket entries,
+ * dismissals and results are never mutated once created, so they are shared
+ * between states instead of copied: this keeps a T20 ball at microseconds.
+ */
+function cloneState(state: MatchState): MatchState {
+  return {
+    ...state,
+    innings: state.innings.map((inn) => ({
+      ...inn,
+      extras: { ...inn.extras },
+      batters: inn.batters.map((b) => ({ ...b })),
+      bowlers: inn.bowlers.map((b) => ({ ...b })),
+      overs: inn.overs.map((o) => ({ ...o, balls: [...o.balls] })),
+      balls: [...inn.balls],
+      fallOfWickets: [...inn.fallOfWickets],
+      partnerships: inn.partnerships.map((p) => ({
+        ...p,
+        batters: [...p.batters] as [PlayerId, PlayerId],
+        contributions: [...p.contributions] as [number, number],
+      })),
+    })),
+  };
+}
+
+/**
+ * Apply an event by mutating `state` directly. Faster for hot loops such as
+ * simulations; prefer `applyEvent` anywhere the previous state is still used.
+ */
+export function applyEventInPlace(state: MatchState, event: MatchEvent): MatchState {
+  mutate(state, event);
+  return state;
 }
 
 /** Check an event without applying it. */
@@ -416,7 +451,7 @@ function setBowler(state: MatchState, player: PlayerId) {
     const oversBowled = Math.floor(card.legalBalls / rules.ballsPerOver);
     if (oversBowled >= rules.maxOversPerBowler) {
       throw new ScoringError(
-        `That bowler has already bowled their ${rules.maxOversPerBowler} overs.`,
+        `That bowler has already bowled their ${pluralize(rules.maxOversPerBowler, "over")}.`,
       );
     }
   }
