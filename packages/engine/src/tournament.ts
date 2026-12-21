@@ -125,7 +125,7 @@ export function standings(
   return [...rows.values()].sort(
     (a, b) =>
       b.points - a.points ||
-      (b.nrr ?? Number.NEGATIVE_INFINITY) - (a.nrr ?? Number.NEGATIVE_INFINITY) ||
+      (b.nrr ?? 0) - (a.nrr ?? 0) ||
       b.won - a.won ||
       a.teamId.localeCompare(b.teamId),
   );
