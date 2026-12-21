@@ -1,0 +1,13 @@
+{
+  "name": "@crease/engine",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Deterministic, event-sourced cricket scoring engine.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}
