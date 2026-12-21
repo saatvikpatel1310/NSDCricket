@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+*.tsbuildinfo
+
+# local data
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# test & tooling output
+coverage/
+test-results/
+playwright-report/
+.vite/
+
+# env
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+*.log
