@@ -1,21 +1,43 @@
-MIT License
+Crease
+Copyright (c) 2026 Saatvik Patel. All rights reserved.
 
-Copyright (c) 2026 Saatvik Patel
+This software and its source code, documentation, design, artwork and other
+associated files (the "Software") are the proprietary work of Saatvik Patel.
+The source code is published for viewing and portfolio purposes only. It is
+not open source, and no license to it is granted except as stated below.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Permitted use. You may use an official deployment of the Software operated
+   by the author, such as its live website, for your own personal,
+   non-commercial purposes.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Restrictions. Except as expressly permitted in section 1, or with the prior
+   written permission of the copyright holder, you may not, in whole or in
+   part:
+     a. copy, reproduce or redistribute the Software;
+     b. modify, adapt, translate or create derivative works of the Software;
+     c. publish, sublicense, sell, lease, host or otherwise make the Software
+        available to others, including by deploying it as a website, app or
+        service;
+     d. use the Software or any part of it in another product or service; or
+     e. remove or alter this notice or any other proprietary notice.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. GitHub. Where this repository is hosted on GitHub, GitHub users receive only
+   the limited rights granted by the GitHub Terms of Service to view and fork
+   the repository on GitHub. Those rights do not grant permission to use,
+   modify or distribute the Software outside of GitHub.
+
+4. Third-party components. Components written by others and included in the
+   Software remain under their own licenses, which are listed in NOTICE. This
+   notice does not restrict any right those licenses grant.
+
+5. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+   EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+   WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+   IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+To request permission for any use not covered above, open an issue at
+https://github.com/saatvikpatel1310/NSDCricket or contact the author through
+GitHub.

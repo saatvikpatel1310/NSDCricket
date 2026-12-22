@@ -22,6 +22,7 @@ ENV NODE_ENV=production \
 WORKDIR /app
 COPY --from=build /app/apps/server/dist ./server
 COPY --from=build /app/apps/web/dist ./web
+COPY --from=build /app/LICENSE /app/NOTICE ./
 RUN mkdir -p /data && chown node:node /data
 USER node
 VOLUME ["/data"]

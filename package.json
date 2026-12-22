@@ -3,6 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "description": "Ball-by-ball cricket scoring and live tournament hub, built for school tournaments.",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "workspaces": [
     "packages/*",

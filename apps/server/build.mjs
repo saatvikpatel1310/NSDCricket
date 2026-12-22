@@ -1,4 +1,5 @@
 // Bundle the server (and the shared engine) into a single ESM file.
+import { copyFileSync } from "node:fs";
 import { build } from "esbuild";
 
 await build({
@@ -16,3 +17,6 @@ await build({
   },
   logLevel: "info",
 });
+
+// The bundle inlines third-party code, so its licences travel with it.
+for (const file of ["LICENSE", "NOTICE"]) copyFileSync(`../../${file}`, `dist/${file}`);

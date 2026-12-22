@@ -11,7 +11,7 @@ One scorer taps the ball. Every phone at the boundary, and the livestream, sees 
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![Node](https://img.shields.io/badge/Node-22%2B-417e38?logo=nodedotjs&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-280%20passing-1f6f4a)
-[![License: MIT](https://img.shields.io/badge/license-MIT-e2a92b)](LICENSE)
+[![License: All rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-e2a92b)](LICENSE)
 
 <img src="docs/screenshots/match-centre.png" alt="The live match centre: a green scoreboard showing Nilgiri 26 for 1 after 3.3 overs, needing 35 off 15 balls, with the batters, bowler and current over beside it." width="900" />
 
@@ -237,4 +237,7 @@ CI runs all of it on every push, then builds the Docker image and boots it.
 
 ## License
 
-[MIT](LICENSE) © Saatvik Patel
+Copyright © 2026 Saatvik Patel. All rights reserved.
+
+The source is public for viewing and portfolio purposes only. See [LICENSE](LICENSE) for the
+terms and [NOTICE](NOTICE) for the third-party components Crease includes and their licenses.

@@ -45,7 +45,15 @@ export function AppShell() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-6 text-sm text-ink-2 sm:px-6">
           <span>Crease · ball-by-ball scoring for school cricket</span>
-          <span>Every number is replayed from the ball-by-ball log.</span>
+          <span className="flex flex-wrap gap-x-4 gap-y-1">
+            <span>© 2026 Saatvik Patel. All rights reserved.</span>
+            <a href="/LICENSE.txt" className="underline underline-offset-4 hover:text-ink">
+              License
+            </a>
+            <a href="/NOTICE.txt" className="underline underline-offset-4 hover:text-ink">
+              Third-party notices
+            </a>
+          </span>
         </div>
       </footer>
       <PinPrompt />
