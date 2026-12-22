@@ -21,6 +21,7 @@ import { cx } from "../lib/cx.ts";
 import { type FeedView, type MatchFeed, useMatchFeed } from "../lib/feed.ts";
 import { copyText, usePageTitle } from "../lib/hooks.ts";
 import { claimKeyFromHash, scorerKeys } from "../lib/storage.ts";
+import type { Player } from "../lib/types.ts";
 
 type KeyState = "checking" | "ok" | "missing" | "invalid";
 
@@ -159,9 +160,7 @@ function Console({ feed, view }: { feed: MatchFeed; view: FeedView }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [canBowl, deliver, feed, record]);
 
-  const addPlayer = (side: Side) => async (name: string) => {
-    await feed.addPlayer(side, name);
-  };
+  const addPlayer = (side: Side) => (name: string) => feed.addPlayer(side, name);
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper">
@@ -608,7 +607,7 @@ function PendingPanel({
 }: {
   view: FeedView;
   record: (e: MatchEvent) => boolean;
-  addPlayer: (side: Side) => (name: string) => Promise<void>;
+  addPlayer: (side: Side) => (name: string) => Promise<Player>;
 }) {
   const { state } = view;
   const pending = state.pending;
@@ -662,7 +661,7 @@ function OpenersPicker({
   view: FeedView;
   side: Side;
   record: (e: MatchEvent) => boolean;
-  addPlayer: (side: Side) => (name: string) => Promise<void>;
+  addPlayer: (side: Side) => (name: string) => Promise<Player>;
 }) {
   const bowlingSide: Side = side === "home" ? "away" : "home";
   const [striker, setStriker] = useState<PlayerId | null>(null);
@@ -670,6 +669,19 @@ function OpenersPicker({
   const [bowler, setBowler] = useState<PlayerId | null>(null);
   const second = view.state.innings.length === 1;
   const first = view.state.innings[0];
+
+  // One list at a time keeps the phone screen short: striker, then partner, then bowler.
+  const stage = !striker ? "striker" : !nonStriker ? "nonStriker" : !bowler ? "bowler" : "ready";
+  const slots: { key: typeof stage; label: string; id: PlayerId | null; clear: () => void }[] = [
+    { key: "striker", label: "On strike", id: striker, clear: () => setStriker(null) },
+    { key: "nonStriker", label: "Non-striker", id: nonStriker, clear: () => setNonStriker(null) },
+    { key: "bowler", label: "Bowler", id: bowler, clear: () => setBowler(null) },
+  ];
+
+  /** Add a player by name, then select them for the current slot. */
+  const addAndPick = (team: Side, pick: (id: PlayerId) => void) => async (name: string) => {
+    pick((await addPlayer(team)(name)).id);
+  };
 
   const batOptions = (other: PlayerId | null): PickOption[] =>
     view.teams[side].players.map((p) => ({
@@ -686,36 +698,79 @@ function OpenersPicker({
           : `${view.teamNames[side]} bat first. Pick the openers and the bowler.`
       }
     >
-      <PlayerPicker
-        label="On strike"
-        options={batOptions(nonStriker)}
-        selected={striker}
-        onSelect={setStriker}
-        onAdd={addPlayer(side)}
-      />
-      <PlayerPicker
-        label="Non-striker"
-        options={batOptions(striker)}
-        selected={nonStriker}
-        onSelect={setNonStriker}
-      />
-      <PlayerPicker
-        label={`Opening bowler · ${view.teamNames[bowlingSide]}`}
-        options={view.teams[bowlingSide].players.map((p) => ({ player: p }))}
-        selected={bowler}
-        onSelect={setBowler}
-        onAdd={addPlayer(bowlingSide)}
-      />
-      <Button
-        size="lg"
-        disabled={!striker || !nonStriker || !bowler}
-        onClick={() => {
-          if (striker && nonStriker && bowler)
-            record({ type: "innings.start", striker, nonStriker, bowler });
-        }}
-      >
-        Play!
-      </Button>
+      <ol className="grid grid-cols-3 gap-2">
+        {slots.map((slot) => (
+          <li key={slot.key}>
+            <button
+              type="button"
+              onClick={slot.clear}
+              disabled={!slot.id}
+              aria-label={
+                slot.id ? `${slot.label}: ${view.nameOf(slot.id)}. Tap to change.` : slot.label
+              }
+              className={cx(
+                "flex h-full min-h-14 w-full flex-col items-start justify-center rounded-md border px-2.5 py-1.5 text-left",
+                stage === slot.key
+                  ? "border-board border-dashed bg-paper-2"
+                  : slot.id
+                    ? "border-board bg-board text-chalk"
+                    : "border-line text-ink-2",
+              )}
+            >
+              <span
+                className={cx("eyebrow text-[0.7rem]", slot.id ? "text-chalk-2" : "text-ink-2")}
+              >
+                {slot.label}
+              </span>
+              <span className="w-full truncate text-sm font-semibold">
+                {slot.id ? view.nameOf(slot.id) : stage === slot.key ? "Choosing…" : "-"}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      {stage === "striker" ? (
+        <PlayerPicker
+          label={`On strike · ${view.teamNames[side]}`}
+          options={batOptions(nonStriker)}
+          selected={striker}
+          onSelect={setStriker}
+          onAdd={addAndPick(side, setStriker)}
+        />
+      ) : null}
+      {stage === "nonStriker" ? (
+        <PlayerPicker
+          label={`Non-striker · ${view.teamNames[side]}`}
+          options={batOptions(striker)}
+          selected={nonStriker}
+          onSelect={setNonStriker}
+          onAdd={addAndPick(side, setNonStriker)}
+        />
+      ) : null}
+      {stage === "bowler" ? (
+        <PlayerPicker
+          label={`Opening bowler · ${view.teamNames[bowlingSide]}`}
+          options={view.teams[bowlingSide].players.map((p) => ({ player: p }))}
+          selected={bowler}
+          onSelect={setBowler}
+          onAdd={addAndPick(bowlingSide, setBowler)}
+        />
+      ) : null}
+      {stage === "ready" ? (
+        <Button
+          size="lg"
+          variant="danger"
+          className="h-16 font-display text-2xl uppercase"
+          onClick={() => {
+            if (striker && nonStriker && bowler) {
+              record({ type: "innings.start", striker, nonStriker, bowler });
+            }
+          }}
+        >
+          Play!
+        </Button>
+      ) : null}
     </Panel>
   );
 }
@@ -729,7 +784,7 @@ function NewBatter({
   view: FeedView;
   inn: InningsState;
   record: (e: MatchEvent) => boolean;
-  addPlayer: (side: Side) => (name: string) => Promise<void>;
+  addPlayer: (side: Side) => (name: string) => Promise<Player>;
 }) {
   const options: PickOption[] = view.teams[inn.battingSide].players.flatMap((p) => {
     const card = inn.batters.find((b) => b.player === p.id);
@@ -774,7 +829,7 @@ function NextBowler({
   inn: InningsState;
   exclude: PlayerId | null;
   record: (e: MatchEvent) => boolean;
-  addPlayer: (side: Side) => (name: string) => Promise<void>;
+  addPlayer: (side: Side) => (name: string) => Promise<Player>;
 }) {
   const { rules } = view.match;
   const options: PickOption[] = view.teams[inn.bowlingSide].players
