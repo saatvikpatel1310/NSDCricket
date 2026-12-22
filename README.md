@@ -7,12 +7,6 @@
 **Live, ball-by-ball cricket scoring for school tournaments.**<br />
 One scorer taps the ball. Every phone at the boundary, and the livestream, sees it a heartbeat later.
 
-[![CI](https://github.com/saatvikpatel1310/NSDCricket/actions/workflows/ci.yml/badge.svg)](https://github.com/saatvikpatel1310/NSDCricket/actions/workflows/ci.yml)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
-![Node](https://img.shields.io/badge/Node-22%2B-417e38?logo=nodedotjs&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-280%20passing-1f6f4a)
-[![License: All rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-e2a92b)](LICENSE)
-
 <img src="docs/screenshots/match-centre.png" alt="The live match centre: a green scoreboard showing Nilgiri 26 for 1 after 3.3 overs, needing 35 off 15 balls, with the batters, bowler and current over beside it." width="900" />
 
 </div>
