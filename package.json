@@ -28,11 +28,11 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
-    "@types/node": "^22.15.0",
-    "concurrently": "^9.2.1",
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
     "playwright-core": "^1.66.1",
     "tsx": "^4.23.16",
-    "typescript": "^5.9.3",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
 }
