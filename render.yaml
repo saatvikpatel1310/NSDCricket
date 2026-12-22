@@ -1,0 +1,14 @@
+# One-click deploy on Render: a Docker web service with a persistent disk for SQLite.
+services:
+  - type: web
+    name: crease
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADMIN_PIN
+        sync: false
+    disk:
+      name: crease-data
+      mountPath: /data
+      sizeGB: 1
