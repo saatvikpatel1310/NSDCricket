@@ -221,7 +221,7 @@ function PointsTable({ data }: { data: TournamentDetail }) {
           <caption className="sr-only">Points table</caption>
           <thead>
             <tr className="border-b border-line text-sm text-ink-2">
-              <th scope="col" className="w-10 py-3 pl-4 font-semibold">
+              <th scope="col" className="w-10 py-3 pl-4 pr-3 font-semibold">
                 #
               </th>
               <th scope="col" className="w-full py-3 font-semibold sm:w-auto">
@@ -248,7 +248,7 @@ function PointsTable({ data }: { data: TournamentDetail }) {
               if (!team) return null;
               return (
                 <tr key={row.teamId} className="border-b border-line last:border-0">
-                  <td className="num py-3 pl-4 font-display text-xl font-extrabold text-ink-2">
+                  <td className="num py-3 pl-4 pr-3 font-display text-xl font-extrabold text-ink-2">
                     {i + 1}
                   </td>
                   <th scope="row" className="max-w-0 py-3 pr-2 text-left sm:max-w-none">

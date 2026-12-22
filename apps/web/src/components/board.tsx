@@ -98,7 +98,15 @@ export function BallChip({
       )}
       title={`${TONE_LABEL[tone]}: ${glyph}`}
     >
-      {glyph}
+      {glyph === "•" ? (
+        // The display face has no round bullet, so draw the dot.
+        <>
+          <span aria-hidden="true" className="size-[0.32em] rounded-full bg-current" />
+          <span className="sr-only">dot</span>
+        </>
+      ) : (
+        glyph
+      )}
     </span>
   );
 }
