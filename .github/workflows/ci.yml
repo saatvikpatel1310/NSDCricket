@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: |
+            apps/server/dist
+            apps/web/dist
+          retention-days: 3
+
+  e2e:
+    name: End-to-end (Chrome)
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: apps
+      - name: Start the production server
+        run: |
+          DATABASE_PATH=$RUNNER_TEMP/crease.db npm start > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:8787/api/health && exit 0; sleep 1; done
+          cat server.log; exit 1
+      - run: npm run e2e
+        env:
+          BROWSER_CHANNEL: chrome
+
+  docker:
+    name: Docker image
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t crease .
+      - name: Boot the image and hit the health check
+        run: |
+          docker run -d -p 8787:8787 --name crease crease
+          for i in $(seq 1 30); do curl -sf http://localhost:8787/api/health && exit 0; sleep 1; done
+          docker logs crease; exit 1

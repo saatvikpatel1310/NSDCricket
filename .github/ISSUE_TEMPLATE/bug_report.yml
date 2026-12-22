@@ -1,0 +1,21 @@
+name: Bug report
+description: Something on the scoreboard is wrong or broken
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you tap, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: textarea
+    id: balls
+    attributes:
+      label: The balls involved
+      description: For scoring bugs, list the deliveries in order (e.g. "4, wide + 1 run, run out non-striker off a no-ball").
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: Android 15, Chrome 140
